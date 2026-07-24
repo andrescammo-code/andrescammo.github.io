@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrés Camilo Morales Correa — Data & Process Analyst</title>
+<meta name="description" content="Ingeniero Industrial especializado en análisis de datos, procesos y BI. Excel, Power BI, Bizagi, SQL, Python, IA aplicada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1220;
+    --navy-2:#0e1a2e;
+    --panel:#0f1c30;
+    --line:#1c2f47;
+    --line-soft:#101d30;
+    --cyan:#5eead4;
+    --amber:#f5a623;
+    --blue:#3b82f6;
+    --text:#eaf2f8;
+    --muted:#8ca3b8;
+    --muted-dim:#5b7188;
+    --radius:2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+    background-image:
+      linear-gradient(var(--line-soft, #122238) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft, #122238) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: -1px -1px;
+  }
+  ::selection{ background:var(--cyan); color:var(--navy); }
+  a{color:inherit;}
+  .mono{ font-family:'JetBrains Mono',monospace; }
+  .wrap{ max-width:980px; margin:0 auto; padding:0 28px; }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,18,32,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:980px; margin:0 auto; padding:0 28px;
+    height:58px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:'JetBrains Mono',monospace; font-size:0.8rem; letter-spacing:0.06em;
+    color:var(--cyan); display:flex; align-items:center; gap:8px;
+  }
+  .nav-mark .dot{ width:6px; height:6px; background:var(--amber); border-radius:50%; display:inline-block; }
+  .nav-links{ display:flex; align-items:center; gap:28px; }
+  .nav-links a{
+    text-decoration:none; color:var(--muted); font-size:0.78rem; letter-spacing:0.04em;
+    font-family:'JetBrains Mono',monospace; text-transform:uppercase; transition:color .15s;
+  }
+  .nav-links a:hover{ color:var(--text); }
+  .lang-btn{
+    background:transparent; border:1px solid var(--line); color:var(--cyan);
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; padding:5px 12px;
+    letter-spacing:0.08em; cursor:pointer; border-radius:var(--radius);
+    transition:all .15s;
+  }
+  .lang-btn:hover{ border-color:var(--cyan); background:rgba(94,234,212,0.08); }
+  .nav-mobile-hide{ display:flex; }
+  @media (max-width:720px){ .nav-mobile-hide{ display:none; } }
+
+  /* ---------- HERO / TITLE BLOCK ---------- */
+  header.hero{
+    padding:150px 0 70px;
+    position:relative;
+  }
+  .drawing-no{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--muted-dim);
+    letter-spacing:0.12em; margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .drawing-no::before{ content:''; width:22px; height:1px; background:var(--muted-dim); display:inline-block; }
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif; font-weight:600;
+    font-size:clamp(2.3rem, 6vw, 4.2rem);
+    line-height:1.04; letter-spacing:-0.01em; color:var(--text);
+  }
+  .hero .role-line{
+    margin-top:18px; font-family:'JetBrains Mono',monospace; font-size:clamp(0.85rem,1.6vw,1.02rem);
+    color:var(--cyan); letter-spacing:0.03em;
+  }
+  .hero .role-line .sep{ color:var(--muted-dim); margin:0 8px; }
+  .hero .lede{
+    margin-top:26px; max-width:560px; color:var(--muted); font-size:1rem; font-weight:300;
+  }
+  .hero-meta{
+    margin-top:40px; display:flex; flex-wrap:wrap; gap:12px 28px;
+    border-top:1px solid var(--line); padding-top:22px;
+  }
+  .hero-meta a, .hero-meta span{
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--muted);
+    text-decoration:none; display:flex; align-items:center; gap:8px;
+  }
+  .hero-meta a:hover{ color:var(--cyan); }
+  .hero-meta svg{ width:14px; height:14px; stroke:var(--muted-dim); flex-shrink:0; }
+  .hero-meta a:hover svg{ stroke:var(--cyan); }
+
+  /* corner ticks decorative */
+  .ticks{ position:absolute; top:150px; right:28px; display:flex; gap:6px; opacity:0.5; }
+  .ticks span{ width:1px; height:14px; background:var(--muted-dim); }
+  @media (max-width:720px){ .ticks{ display:none; } }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:70px 0; border-top:1px solid var(--line); }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:38px; }
+  .sec-num{ font-family:'JetBrains Mono',monospace; color:var(--amber); font-size:0.8rem; }
+  .sec-title{
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:1.5rem; color:var(--text);
+  }
+  .sec-rule{ flex:1; height:1px; background:var(--line); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1.4fr 1fr; gap:50px; }
+  @media (max-width:720px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-text p{ color:var(--muted); font-size:0.98rem; margin-bottom:16px; max-width:56ch; }
+  .about-text strong{ color:var(--text); font-weight:500; }
+  .stat-block{ display:flex; flex-direction:column; gap:18px; }
+  .stat{
+    border:1px solid var(--line); padding:16px 18px; border-radius:var(--radius);
+    background:rgba(255,255,255,0.015);
+  }
+  .stat .num{ font-family:'Space Grotesk',sans-serif; font-size:1.7rem; color:var(--cyan); font-weight:600; }
+  .stat .label{ font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted-dim); letter-spacing:0.04em; text-transform:uppercase; margin-top:4px; }
+
+  /* ---------- EXPERIENCE — process flow ---------- */
+  .flow{ position:relative; }
+  .flow::before{
+    content:''; position:absolute; left:7px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(var(--line), var(--line) 90%, transparent);
+  }
+  .node{ position:relative; padding-left:38px; margin-bottom:44px; }
+  .node:last-child{ margin-bottom:0; }
+  .node::before{
+    content:''; position:absolute; left:0; top:5px; width:15px; height:15px;
+    border:1px solid var(--cyan); border-radius:50%; background:var(--navy);
+  }
+  .node::after{
+    content:''; position:absolute; left:5px; top:9px; width:5px; height:5px;
+    border-radius:50%; background:var(--cyan);
+  }
+  .node.freelance::before{ border-color:var(--amber); }
+  .node.freelance::after{ background:var(--amber); }
+  .node-top{
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 20px;
+    margin-bottom:6px;
+  }
+  .node-role{ font-family:'Space Grotesk',sans-serif; font-size:1.12rem; font-weight:600; color:var(--text); }
+  .node-dates{ font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--muted-dim); white-space:nowrap; }
+  .node-company{ font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--cyan); margin-bottom:12px; }
+  .node-desc{ color:var(--muted); font-size:0.92rem; max-width:64ch; margin-bottom:12px; }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:var(--muted);
+    border:1px solid var(--line); padding:3px 9px; border-radius:20px; letter-spacing:0.02em;
+  }
+
+  /* ---------- SKILLS — dashboard ---------- */
+  .skills-grid{ display:grid; grid-template-columns:1fr 1fr; gap:32px 50px; }
+  @media (max-width:720px){ .skills-grid{ grid-template-columns:1fr; } }
+  .skill-row{ margin-bottom:20px; }
+  .skill-row:last-child{ margin-bottom:0; }
+  .skill-top{ display:flex; justify-content:space-between; margin-bottom:7px; }
+  .skill-name{ font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--text); }
+  .skill-level{ font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted-dim); }
+  .meter{ height:5px; background:var(--line); border-radius:3px; overflow:hidden; }
+  .meter-fill{ height:100%; background:linear-gradient(90deg, var(--blue), var(--cyan)); border-radius:3px; }
+  .skills-col-title{
+    font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--amber);
+    letter-spacing:0.1em; text-transform:uppercase; margin-bottom:22px;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-item{ border-left:2px solid var(--line); padding-left:20px; margin-bottom:22px; }
+  .edu-item:last-child{ margin-bottom:0; }
+  .edu-title{ font-family:'Space Grotesk',sans-serif; font-size:1rem; font-weight:600; color:var(--text); }
+  .edu-sub{ font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--cyan); margin-top:3px; }
+  .edu-date{ font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted-dim); margin-top:3px; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{ padding:70px 0 50px; }
+  .contact-box{
+    border:1px solid var(--line); padding:42px; border-radius:var(--radius);
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:30px;
+    background:rgba(255,255,255,0.015);
+  }
+  .contact-box h3{ font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:600; max-width:340px; }
+  .contact-info{ display:flex; flex-direction:column; gap:14px; }
+  .contact-info a{
+    font-family:'JetBrains Mono',monospace; font-size:0.88rem; color:var(--text);
+    text-decoration:none; display:flex; align-items:center; gap:10px; transition:color .15s;
+  }
+  .contact-info a:hover{ color:var(--cyan); }
+  .contact-info svg{ width:16px; height:16px; stroke:var(--cyan); flex-shrink:0; }
+  .foot-note{
+    margin-top:30px; text-align:center; font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem; color:var(--muted-dim);
+  }
+
+  @media print{
+    nav, .lang-btn{ display:none; }
+    body{ background:#fff; color:#000; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-mark"><span class="dot"></span> ACMC / <span class="i18n" data-es="INGENIERO INDUSTRIAL" data-en="INDUSTRIAL ENGINEER">INGENIERO INDUSTRIAL</span></div>
+    <div class="nav-mobile-hide" style="gap:28px;align-items:center;">
+      <div class="nav-links">
+        <a href="#perfil" class="i18n" data-es="Perfil" data-en="Profile">Perfil</a>
+        <a href="#experiencia" class="i18n" data-es="Experiencia" data-en="Experience">Experiencia</a>
+        <a href="#habilidades" class="i18n" data-es="Habilidades" data-en="Skills">Habilidades</a>
+        <a href="#formacion" class="i18n" data-es="Formación" data-en="Education">Formación</a>
+        <a href="#contacto" class="i18n" data-es="Contacto" data-en="Contact">Contacto</a>
+      </div>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+    </div>
+    <button class="lang-btn" id="langBtnMobile" onclick="toggleLang()" style="display:none;">EN</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="drawing-no mono">CV-2026 / REV.03 / <span class="i18n" data-es="ESCALA 1:1" data-en="SCALE 1:1">ESCALA 1:1</span></div>
+    <h1>Andrés Camilo<br>Morales Correa</h1>
+    <div class="role-line">
+      <span class="i18n" data-es="Ingeniero Industrial" data-en="Industrial Engineer">Ingeniero Industrial</span>
+      <span class="sep">·</span>
+      <span class="i18n" data-es="Análisis de Datos & Procesos" data-en="Data & Process Analysis">Análisis de Datos & Procesos</span>
+      <span class="sep">·</span>
+      <span class="i18n" data-es="Business Intelligence" data-en="Business Intelligence">Business Intelligence</span>
+    </div>
+    <p class="lede i18n" data-es="Nueve años convirtiendo procesos sin estructura en sistemas medibles: calidad, documentación técnica y dashboards que una gerencia puede leer en diez segundos, con IA aplicada al flujo de trabajo diario." data-en="Nine years turning unstructured processes into measurable systems: quality management, technical documentation and dashboards a manager can read in ten seconds, with AI applied to the daily workflow.">Nueve años convirtiendo procesos sin estructura en sistemas medibles: calidad, documentación técnica y dashboards que una gerencia puede leer en diez segundos, con IA aplicada al flujo de trabajo diario.</p>
+
+    <div class="hero-meta">
+      <a href="mailto:andrescammo@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
+        andrescammo@gmail.com
+      </a>
+      <a href="tel:+573195507587">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2z"/></svg>
+        319 550 7587
+      </a>
+      <a href="https://www.linkedin.com/in/andrés-camilo-morales-correa-12206188" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v6h-4v-6a2 2 0 0 0-4 0v6h-4v-6a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="1.6"/></svg>
+        LinkedIn
+      </a>
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Envigado, Antioquia
+      </span>
+    </div>
+  </div>
+  <div class="ticks"><span></span><span></span><span></span><span></span><span></span></div>
+</header>
+
+<section id="perfil">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title i18n" data-es="Perfil" data-en="Profile">Perfil</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="i18n"
+           data-es="Ingeniero Industrial con 9 años de experiencia estructurando operaciones, datos y procesos en entornos de alto crecimiento. He trabajado en startups y empresas en consolidación donde construí desde cero soluciones en Power BI, SharePoint y Bizagi que transformaron tareas manuales en herramientas de toma de decisiones."
+           data-en="Industrial Engineer with 9 years of experience structuring operations, data and processes in high-growth environments. I've worked at startups and companies in consolidation stages, building Power BI, SharePoint and Bizagi solutions from scratch that turned manual tasks into decision-making tools.">
+          Ingeniero Industrial con 9 años de experiencia estructurando operaciones, datos y procesos en entornos de alto crecimiento. He trabajado en startups y empresas en consolidación donde construí desde cero soluciones en Power BI, SharePoint y Bizagi que transformaron tareas manuales en herramientas de toma de decisiones.
+        </p>
+        <p class="i18n"
+           data-es="Me muevo con igual comodidad en el análisis de datos, la documentación de procesos y la consultoría operativa, actuando como puente entre el negocio y la tecnología. Bilingüe (inglés B2) con formación continua en analítica de datos e inteligencia artificial aplicada."
+           data-en="I move with equal ease between data analysis, process documentation and operational consulting, acting as a bridge between business and technology. Bilingual (English B2) with ongoing training in data analytics and applied artificial intelligence.">
+          Me muevo con igual comodidad en el análisis de datos, la documentación de procesos y la consultoría operativa, actuando como puente entre el negocio y la tecnología. Bilingüe (inglés B2) con formación continua en analítica de datos e inteligencia artificial aplicada.
+        </p>
+      </div>
+      <div class="stat-block">
+        <div class="stat">
+          <div class="num">9</div>
+          <div class="label i18n" data-es="Años de experiencia" data-en="Years of experience">Años de experiencia</div>
+        </div>
+        <div class="stat">
+          <div class="num">6</div>
+          <div class="label i18n" data-es="Sectores: tecnología, estándares globales, construcción, deporte, logística, transporte" data-en="Sectors: technology, global standards, construction, sports, logistics, transportation">Sectores: tecnología, estándares globales, construcción, deporte, logística, transporte</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title i18n" data-es="Experiencia profesional" data-en="Professional Experience">Experiencia profesional</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="flow">
+
+      <div class="node">
+        <div class="node-top">
+          <span class="node-role i18n" data-es="Analista de Sistemas de Información" data-en="Information Systems Analyst">Analista de Sistemas de Información</span>
+          <span class="node-dates mono">2025.01 — 2026.02</span>
+        </div>
+        <div class="node-company">Volmaco</div>
+        <p class="node-desc i18n"
+           data-es="Reingeniería del sistema documental completo en SharePoint. Levantamiento y diagramación de procesos AS-IS/TO-BE en Bizagi. Dashboards gerenciales en Power BI. Apoyo al desarrollo de una app móvil/web para logística e implementación de IA (ChatGPT, Gemini) en procesos internos."
+           data-en="Full document-management re-engineering in SharePoint. AS-IS/TO-BE process mapping and diagramming in Bizagi. Management dashboards in Power BI. Support on a mobile/web app for logistics and rollout of AI (ChatGPT, Gemini) in internal processes.">
+          Reingeniería del sistema documental completo en SharePoint. Levantamiento y diagramación de procesos AS-IS/TO-BE en Bizagi. Dashboards gerenciales en Power BI. Apoyo al desarrollo de una app móvil/web para logística e implementación de IA (ChatGPT, Gemini) en procesos internos.
+        </p>
+        <div class="tags">
+          <span class="tag">SharePoint</span><span class="tag">Bizagi</span><span class="tag">Power BI</span><span class="tag">IA aplicada</span>
+        </div>
+      </div>
+
+      <div class="node">
+        <div class="node-top">
+          <span class="node-role i18n" data-es="Profesional Administrativo" data-en="Administrative Professional">Profesional Administrativo</span>
+          <span class="node-dates mono">2021.08 — 2024.12</span>
+        </div>
+        <div class="node-company">Volmaco</div>
+        <p class="node-desc i18n"
+           data-es="Ciclo completo de facturación electrónica. Primeros dashboards de la compañía en Power BI: visualización gerencial de facturación, cartera y rentabilidad por vehículo. Construcción de bases de datos en Excel para múltiples áreas."
+           data-en="Full electronic-invoicing cycle. Built the company's first Power BI dashboards: management-level visibility into billing, receivables and per-vehicle profitability. Built Excel databases for multiple departments.">
+          Ciclo completo de facturación electrónica. Primeros dashboards de la compañía en Power BI: visualización gerencial de facturación, cartera y rentabilidad por vehículo. Construcción de bases de datos en Excel para múltiples áreas.
+        </p>
+        <div class="tags">
+          <span class="tag">Power BI</span><span class="tag">Excel avanzado</span><span class="tag">Facturación electrónica</span>
+        </div>
+      </div>
+
+      <div class="node freelance">
+        <div class="node-top">
+          <span class="node-role i18n" data-es="Profesional en Licitaciones" data-en="Bidding & Tenders Professional">Profesional en Licitaciones</span>
+          <span class="node-dates mono">2019.03 — 2019.12</span>
+        </div>
+        <div class="node-company">Integrar Construcciones S.A.S. <span class="i18n" data-es="· medio tiempo" data-en="· part-time">· medio tiempo</span></div>
+        <p class="node-desc i18n"
+           data-es="Monitoreo de oportunidades en SECOP II. Elaboración de manuales y documentación técnica de soporte para propuestas de licitación pública."
+           data-en="Monitoring of public tender opportunities on SECOP II. Preparation of manuals and supporting technical documentation for public bid proposals.">
+          Monitoreo de oportunidades en SECOP II. Elaboración de manuales y documentación técnica de soporte para propuestas de licitación pública.
+        </p>
+        <div class="tags"><span class="tag">SECOP II</span><span class="tag">Documentación técnica</span></div>
+      </div>
+
+      <div class="node">
+        <div class="node-top">
+          <span class="node-role i18n" data-es="Analista de Calidad" data-en="Quality Analyst">Analista de Calidad</span>
+          <span class="node-dates mono">2017.08 — 2019.12</span>
+        </div>
+        <div class="node-company">Soccer Cup S.A.S.</div>
+        <p class="node-desc i18n"
+           data-es="Diseño e implementación del Sistema de Gestión de Calidad desde cero. Balanced Scorecard, gestión de PQR, estandarización de formatos y documentación de procesos en Bizagi."
+           data-en="Designed and implemented the Quality Management System from scratch. Balanced Scorecard, customer-complaint management, format standardization and process documentation in Bizagi.">
+          Diseño e implementación del Sistema de Gestión de Calidad desde cero. Balanced Scorecard, gestión de PQR, estandarización de formatos y documentación de procesos en Bizagi.
+        </p>
+        <div class="tags"><span class="tag">SGC</span><span class="tag">Bizagi</span><span class="tag">Balanced Scorecard</span><span class="tag i18n" data-es="Servicio al cliente" data-en="Customer service">Servicio al cliente</span><span class="tag">PQR</span></div>
+      </div>
+
+      <div class="node">
+        <div class="node-top">
+          <span class="node-role i18n" data-es="Asistente de Estándares" data-en="Standards Assistant">Asistente de Estándares</span>
+          <span class="node-dates mono">2017.04 — 2017.07</span>
+        </div>
+        <div class="node-company">Logyca – GS1 Colombia</div>
+        <p class="node-desc i18n"
+           data-es="Documentación de procesos de calidad de datos (Data Quality) para certificación GS1 Global. Diagramas de proceso en Bizagi y documentación técnica de soporte para auditoría."
+           data-en="Data Quality process documentation for GS1 Global certification. Process diagrams in Bizagi and supporting technical documentation for audit.">
+          Documentación de procesos de calidad de datos (Data Quality) para certificación GS1 Global. Diagramas de proceso en Bizagi y documentación técnica de soporte para auditoría.
+        </p>
+        <div class="tags"><span class="tag">Bizagi</span><span class="tag i18n" data-es="Análisis de procesos" data-en="Process analysis">Análisis de procesos</span><span class="tag i18n" data-es="Documentación" data-en="Documentation">Documentación</span><span class="tag i18n" data-es="Trabajo en equipo" data-en="Teamwork">Trabajo en equipo</span><span class="tag i18n" data-es="Escucha efectiva" data-en="Active listening">Escucha efectiva</span></div>
+      </div>
+
+      <div class="node">
+        <div class="node-top">
+          <span class="node-role i18n" data-es="Coordinador Logístico de Torneos" data-en="Tournament Logistics Coordinator">Coordinador Logístico de Torneos</span>
+          <span class="node-dates mono">2016.02 — 2017.03</span>
+        </div>
+        <div class="node-company">Soccer Cup S.A.S.</div>
+        <p class="node-desc i18n"
+           data-es="Gestión integral de torneos de fútbol 5 en Medellín: ventas, logística, control de inventarios, balance financiero y liderazgo de equipos de más de 5 personas."
+           data-en="End-to-end management of five-a-side football tournaments in Medellín: sales, logistics, inventory control, financial balance and leadership of teams of 5+ people.">
+          Gestión integral de torneos de fútbol 5 en Medellín: ventas, logística, control de inventarios, balance financiero y liderazgo de equipos de más de 5 personas.
+        </p>
+        <div class="tags"><span class="tag">Logística</span><span class="tag">Liderazgo de equipos</span></div>
+      </div>
+
+      <div class="node">
+        <div class="node-top">
+          <span class="node-role i18n" data-es="Practicante Canales de Hardware" data-en="Hardware Channels Intern">Practicante Canales de Hardware</span>
+          <span class="node-dates mono">2015.06 — 2015.12</span>
+        </div>
+        <div class="node-company">IBM Colombia</div>
+        <p class="node-desc i18n"
+           data-es="Sistema de seguimiento de incentivos para vendedores de canal en Latinoamérica. Forecast trimestral en Excel."
+           data-en="Incentive-tracking system for channel sellers across Latin America. Quarterly forecasting in Excel.">
+          Sistema de seguimiento de incentivos para vendedores de canal en Latinoamérica. Forecast trimestral en Excel.
+        </p>
+        <div class="tags"><span class="tag">Excel</span><span class="tag i18n" data-es="Trabajo en equipo" data-en="Teamwork">Trabajo en equipo</span><span class="tag i18n" data-es="Comunicación efectiva" data-en="Effective communication">Comunicación efectiva</span><span class="tag i18n" data-es="Análisis" data-en="Analysis">Análisis</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title i18n" data-es="Proyectos freelance" data-en="Freelance Projects">Proyectos freelance</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="flow">
+      <div class="node freelance">
+        <div class="node-top">
+          <span class="node-role">Nevarte</span>
+          <span class="node-dates mono">2026.02 — 2026.03</span>
+        </div>
+        <p class="node-desc i18n"
+           data-es="Ecosistema documental completo para franquiciar una heladería artesanal: Manual de Operaciones, Guías de Campo (MOD), Listado de Activos y Manual de Recetas."
+           data-en="Full documentation ecosystem to franchise an artisanal ice-cream brand: Operations Manual, Field Guides (SOPs), Asset List and Recipe Manual.">
+          Ecosistema documental completo para franquiciar una heladería artesanal: Manual de Operaciones, Guías de Campo (MOD), Listado de Activos y Manual de Recetas.
+        </p>
+        <div class="tags"><span class="tag i18n" data-es="Manuales de franquicia" data-en="Franchise manuals">Manuales de franquicia</span><span class="tag i18n" data-es="Documentación operativa" data-en="Operational documentation">Documentación operativa</span></div>
+      </div>
+      <div class="node freelance">
+        <div class="node-top">
+          <span class="node-role i18n" data-es="Historias de Usuario — Plataforma Web" data-en="User Stories — Web Platform">Historias de Usuario — Plataforma Web</span>
+          <span class="node-dates mono">2023.10 — 2023.12</span>
+        </div>
+        <p class="node-desc i18n"
+           data-es="Levantamiento y diagramación de procesos AS-IS y TO-BE en Bizagi, además de historias de usuario bajo metodologías ágiles, en rol de apoyo al consultor principal."
+           data-en="AS-IS and TO-BE process mapping and diagramming in Bizagi, plus user stories under agile methodologies, supporting the lead consultant.">
+          Levantamiento y diagramación de procesos AS-IS y TO-BE en Bizagi, además de historias de usuario bajo metodologías ágiles, en rol de apoyo al consultor principal.
+        </p>
+        <div class="tags"><span class="tag">Bizagi</span><span class="tag">AS-IS / TO-BE</span><span class="tag i18n" data-es="Metodologías ágiles" data-en="Agile methodologies">Metodologías ágiles</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="habilidades">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title i18n" data-es="Habilidades técnicas" data-en="Technical Skills">Habilidades técnicas</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="skills-grid">
+      <div>
+        <div class="skills-col-title i18n" data-es="Datos & procesos" data-en="Data & processes">Datos & procesos</div>
+
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Excel</span><span class="skill-level i18n" data-es="Avanzado" data-en="Advanced">Avanzado</span></div>
+          <div class="meter"><div class="meter-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Power BI</span><span class="skill-level i18n" data-es="Intermedio" data-en="Intermediate">Intermedio</span></div>
+          <div class="meter"><div class="meter-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Bizagi (BPM)</span><span class="skill-level i18n" data-es="Intermedio" data-en="Intermediate">Intermedio</span></div>
+          <div class="meter"><div class="meter-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">SharePoint</span><span class="skill-level i18n" data-es="Intermedio" data-en="Intermediate">Intermedio</span></div>
+          <div class="meter"><div class="meter-fill" style="width:60%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">SQL</span><span class="skill-level i18n" data-es="Básico" data-en="Basic">Básico</span></div>
+          <div class="meter"><div class="meter-fill" style="width:38%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Python</span><span class="skill-level i18n" data-es="Básico" data-en="Basic">Básico</span></div>
+          <div class="meter"><div class="meter-fill" style="width:32%"></div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="skills-col-title i18n" data-es="Herramientas & comunicación" data-en="Tools & communication">Herramientas & comunicación</div>
+
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name i18n" data-es="IA aplicada (Claude, ChatGPT, Gemini)" data-en="Applied AI (Claude, ChatGPT, Gemini)">IA aplicada (Claude, ChatGPT, Gemini)</span><span class="skill-level i18n" data-es="Avanzado" data-en="Advanced">Avanzado</span></div>
+          <div class="meter"><div class="meter-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name i18n" data-es="Microsoft 365 & Google Workspace" data-en="Microsoft 365 & Google Workspace">Microsoft 365 & Google Workspace</span><span class="skill-level i18n" data-es="Avanzado" data-en="Advanced">Avanzado</span></div>
+          <div class="meter"><div class="meter-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name i18n" data-es="Inglés profesional" data-en="Professional English">Inglés profesional</span><span class="skill-level mono">B2</span></div>
+          <div class="meter"><div class="meter-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name i18n" data-es="Documentación técnica (SGC, BPM)" data-en="Technical documentation (QMS, BPM)">Documentación técnica (SGC, BPM)</span><span class="skill-level i18n" data-es="Avanzado" data-en="Advanced">Avanzado</span></div>
+          <div class="meter"><div class="meter-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name i18n" data-es="Diseño de tableros de control" data-en="Dashboard design">Diseño de tableros de control</span><span class="skill-level i18n" data-es="Avanzado" data-en="Advanced">Avanzado</span></div>
+          <div class="meter"><div class="meter-fill" style="width:82%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formacion">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title i18n" data-es="Formación" data-en="Education">Formación</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-title i18n" data-es="Ingeniería Industrial" data-en="Industrial Engineering">Ingeniería Industrial</div>
+      <div class="edu-sub">Escuela Colombiana de Ingeniería Julio Garavito</div>
+      <div class="edu-date i18n" data-es="2016 · Énfasis en Sistemas de Gestión de Calidad" data-en="2016 · Emphasis in Quality Management Systems">2016 · Énfasis en Sistemas de Gestión de Calidad</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-title i18n" data-es="Diplomado en Análisis y Visualización con Power BI" data-en="Diploma in Analysis & Visualization with Power BI">Diplomado en Análisis y Visualización con Power BI</div>
+      <div class="edu-sub">Universidad de Medellín</div>
+      <div class="edu-date">2023</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-title i18n" data-es="Data Analyst" data-en="Data Analyst">Data Analyst</div>
+      <div class="edu-sub">Platzi — Escuela de Data Science e IA</div>
+      <div class="edu-date">2024</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-title i18n" data-es="Curso Práctico de SQL" data-en="Practical SQL Course">Curso Práctico de SQL</div>
+      <div class="edu-sub">Platzi</div>
+      <div class="edu-date">2024</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-title i18n" data-es="Introducción a IA y ChatGPT" data-en="Introduction to AI & ChatGPT">Introducción a IA y ChatGPT</div>
+      <div class="edu-sub">Platzi</div>
+      <div class="edu-date">2025</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-title i18n" data-es="Introducción a Python" data-en="Introduction to Python">Introducción a Python</div>
+      <div class="edu-sub">Santander Open Academy</div>
+      <div class="edu-date mono">2026 · N.º OA-2026-0428002545808</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title i18n" data-es="Contacto" data-en="Contact">Contacto</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="contact-box">
+      <h3 class="i18n" data-es="¿Buscas a alguien que convierta procesos en datos legibles?" data-en="Looking for someone who turns processes into readable data?">¿Buscas a alguien que convierta procesos en datos legibles?</h3>
+      <div class="contact-info">
+        <a href="mailto:andrescammo@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
+          andrescammo@gmail.com
+        </a>
+        <a href="tel:+573195507587">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2z"/></svg>
+          319 550 7587
+        </a>
+        <a href="https://www.linkedin.com/in/andrés-camilo-morales-correa-12206188" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v6h-4v-6a2 2 0 0 0-4 0v6h-4v-6a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="1.6"/></svg>
+          linkedin.com/in/andrés-camilo-morales-correa
+        </a>
+      </div>
+    </div>
+    <div class="foot-note">© 2026 Andrés Camilo Morales Correa — Envigado, Antioquia, Colombia</div>
+  </div>
+</footer>
+
+<script>
+  function toggleLang(){
+    const isES = document.documentElement.lang === 'es';
+    const newLang = isES ? 'en' : 'es';
+    document.documentElement.lang = newLang;
+    document.querySelectorAll('.i18n').forEach(function(el){
+      const val = el.getAttribute('data-' + newLang);
+      if (val !== null) el.innerHTML = val;
+    });
+    document.getElementById('langBtn').textContent = newLang === 'es' ? 'EN' : 'ES';
+    var mb = document.getElementById('langBtnMobile');
+    if (mb) mb.textContent = newLang === 'es' ? 'EN' : 'ES';
+  }
+</script>
+
+</body>
+</html>
